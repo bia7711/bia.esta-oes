@@ -2,6 +2,13 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   transition: background 1.5s ease-in-out, color 0.8s ease-in-out;
+  text-align: center;
+  background: #f4f4f4;
+  color: #333;
+}
+
+html, body {
+  height: 100%; 
 }
 
 .container {
@@ -10,8 +17,10 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 800px;
   text-align: center;
-  padding: 20px
 }
 
 h1 {
@@ -24,6 +33,11 @@ h1 {
   to { opacity: 1; transform: scale(1); }
 }
 
+.season-btns {
+  margin-bottom: 30px;
+}
+
+/* Botões padrão */
 .season-btns button {
   margin: 5px;
   padding: 10px 20px;
@@ -31,13 +45,18 @@ h1 {
   border-radius: 6px;
   cursor: pointer;
   font-weight: bold;
-  transition: transform 0.3s, box-shadow 0.5s ease;
-}
-.season-btns button:hover {
-  transform: scale(1.1);
+  background-color: #ffffff; /* botão branco */
+  color: #333333; /* texto escuro */
+  transition: transform 0.3s, box-shadow 0.5s ease, background-color 0.3s, color 0.3s;
 }
 
-/* Temas */
+/* Hover geral */
+.season-btns button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); /* sombra sutil para todos */
+}
+
+/* Ajuste específico para cada estação */
 .primavera {
   background: linear-gradient(to bottom right, #e6ffe6, #ffe6f2);
   color: #2f6d2f;
@@ -57,11 +76,11 @@ h1 {
 }
 
 .outono {
-  background: linear-gradient(to bottom right, #e05a00, #ffcccc);
+  background: linear-gradient(to bottom right, #ffe6cc, #ffcccc);
   color: #994d00;
   cursor: url('https://icons.iconarchive.com/icons/google/noto-emoji-animals-nature/32/22385-maple-leaf-icon.png'), auto;
 }
-.outono .season-btns button:hove {
+.outono .season-btns button:hover {
   box-shadow: 0 0 15px #ff6600;
 }
 
@@ -80,8 +99,11 @@ h1 {
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   margin-top: 20px;
-  max-width: 300px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
 }
+
 .card img {
   margin-top: 10px;
   width: 100%;
@@ -89,10 +111,10 @@ h1 {
   opacity: 0;
   transition: opacity 0.8s ease-in-out;
 }
+
 .card img[src] {
   opacity: 1;
 }
-
 
 #log {
   width: 100%;
@@ -106,134 +128,10 @@ h1 {
   position: fixed;
   bottom: 0;
   left: 0;
+  text-align: center;
 }
+
 #log p {
   margin: 4px 0;
-}
-
-html, body {
-    height: 100%; 
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    text-align: center; 
-    transition: background 1.5s ease-in-out, color 0.8s ease-in-out;
-    background: #f4f4f4; 
-    color: #333; 
-}
-
-.container {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center; 
-    justify-content: center; 
-    padding: 20px;
-    margin: 0 auto; 
-    max-width: 800px;
-}
-
-h1 {
-    margin-bottom: 10px;
-    animation: fadeIn 1s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-.season-btns {
-    margin-bottom: 30px; 
-}
-
-.season-btns button {
-    margin: 5px;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    background-color: #ffffff; 
-    color: #333333; 
-    transition: transform 0.3s, box-shadow 0.5s ease, background-color 0.5s, color 0.5s;
-}
-.season-btns button:hover {
-    transform: scale(1.1);
-}
-
-
-.primavera {
-    background: linear-gradient(to bottom right, #e6ffe6, #ffe6f2);
-    color: #2f6d2f;
-    cursor: url('https://icons.iconarchive.com/icons/google/noto-emoji-animals-nature/32/22384-cherry-blossom-icon.png'), auto;
-}
-.primavera .season-btns button { background-color: #f7e6f9; color: #d161a0; }
-.primavera .season-btns button:hover { box-shadow: 0 0 15px #ff66b2; }
-
-.verao {
-    background: linear-gradient(to bottom right, #fff8cc, #ffd699);
-    color: #b37400;
-    cursor: url('https://icons.iconarchive.com/icons/google/noto-emoji-travel-places/32/42452-sun-icon.png'), auto;
-}
-.verao .season-btns button { background-color: #fff0b8; color: #e09900; }
-.verao .season-btns button:hover { box-shadow: 0 0 15px #ffcc00; }
-
-.outono {
-    background: linear-gradient(to bottom right, #ffe6cc, #ffcccc);
-    color: #994d00;
-    cursor: url('https://icons.iconarchive.com/icons/google/noto-emoji-animals-nature/32/22385-maple-leaf-icon.png'), auto;
-}
-.outono .season-btns button { background-color: #f5d4bf; color: #c45b00; }
-.outono .season-btns button:hover { box-shadow: 0 0 15px #ff6600; } 
-
-.inverno {
-    background: linear-gradient(to bottom right, #e6f0ff, #cce0ff);
-    color: #003366;
-    cursor: url('https://icons.iconarchive.com/icons/google/noto-emoji-travel-places/32/42496-snowflake-icon.png'), auto;
-}
-.inverno .season-btns button { background-color: #d8eaff; color: #1a5ca6; }
-.inverno .season-btns button:hover { box-shadow: 0 0 15px #3399ff; }
-
-.card {
-    background: rgba(255,255,255,0.8);
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    margin-top: 20px;
-    max-width: 500px;
-    margin-left: auto; 
-    margin-right: auto;
-}
-.card img {
-    margin-top: 10px;
-    width: 100%;
-    border-radius: 10px;
-    opacity: 0;
-    transition: opacity 0.8s ease-in-out;
-}
-.card img[src] {
-    opacity: 1;
-}
-
-
-#log {
-    width: 100%;
-    max-height: 150px;
-    overflow-y: auto;
-    background: rgba(0,0,0,0.7);
-    color: #fff;
-    font-size: 14px;
-    padding: 10px;
-    box-sizing: border-box;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    text-align: center; 
-}
-#log p {
-    margin: 4px 0;
-    display: inline-block;
+  display: inline-block;
 }
